@@ -21,7 +21,10 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://docs.google.com/spreadsheets/*"],
+      "matches": [
+        "https://docs.google.com/spreadsheets/*",
+        "https://script.google.com/*"
+      ],
       "css": ["dark.css"],
       "js": ["settings.js", "content.js"],
       "run_at": "document_start"
