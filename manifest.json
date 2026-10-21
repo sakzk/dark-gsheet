@@ -26,5 +26,17 @@
       "js": ["settings.js", "content.js"],
       "run_at": "document_start"
     }
-  ]
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "toggle-mode": {
+      "suggested_key": {
+        "default": "Alt+Shift+D",
+        "mac": "Alt+Shift+D"
+      },
+      "description": "ダーク / ライトモードの切り替え"
+    }
+  }
 }

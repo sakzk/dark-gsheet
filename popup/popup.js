@@ -96,6 +96,13 @@
   $("reset").addEventListener("click", () => update({ ...DGS_DEFAULTS }));
   darkQuery.addEventListener("change", render);
 
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === "sync" && changes[DGS_STORAGE_KEY]) {
+      settings = { ...DGS_DEFAULTS, ...changes[DGS_STORAGE_KEY].newValue };
+      render();
+    }
+  });
+
   chrome.storage.sync.get(DGS_STORAGE_KEY, (res) => {
     settings = { ...DGS_DEFAULTS, ...(res && res[DGS_STORAGE_KEY]) };
     render();
