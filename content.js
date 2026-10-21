@@ -62,6 +62,8 @@
     }
   });
 
-  // 4) OS のライト/ダーク切り替えに追従
-  darkQuery.addEventListener("change", () => apply(settings));
+  // 4) OS のライト/ダーク切り替えに追従 (auto モード時のみ)
+  darkQuery.addEventListener("change", () => {
+    if (settings.mode === "auto") apply(settings);
+  });
 })();

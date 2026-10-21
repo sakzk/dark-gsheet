@@ -57,7 +57,7 @@ html[data-dgs-active="1"] > body :is(
     .waffle-embedded-object-overlay,
     .waffle-borderless-embedded-object-overlay,
     picture
-  ) :is(img, video, picture) {
+  ) :is(img, video) {
   filter: none !important;
 }
 

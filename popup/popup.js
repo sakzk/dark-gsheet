@@ -10,6 +10,9 @@
     chrome.storage.sync.set({ [DGS_STORAGE_KEY]: settings });
   }
 
+  // モード選択ボタン
+  const modeGroup = document.querySelector(".segmented");
+
   // テーマカードを生成
   const themeGrid = $("theme-grid");
   for (const [id, t] of Object.entries(DGS_THEMES)) {
@@ -34,11 +37,8 @@
   });
 
   function render() {
-    document.querySelectorAll(".segmented").forEach((group) => {
-      const name = group.dataset.name;
-      group.querySelectorAll("button").forEach((btn) => {
-        btn.setAttribute("aria-checked", String(btn.dataset.value === settings[name]));
-      });
+    modeGroup.querySelectorAll("button").forEach((btn) => {
+      btn.setAttribute("aria-checked", String(btn.dataset.value === settings.mode));
     });
 
     const theme = DGS_THEMES[settings.theme] || DGS_THEMES.default;
@@ -76,12 +76,10 @@
     save();
   }
 
-  // セグメントボタン
-  document.querySelectorAll(".segmented").forEach((group) => {
-    group.addEventListener("click", (e) => {
-      const btn = e.target.closest("button[data-value]");
-      if (btn) update({ [group.dataset.name]: btn.dataset.value });
-    });
+  // モード選択
+  modeGroup.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-value]");
+    if (btn) update({ mode: btn.dataset.value });
   });
 
   // スライダー (ドラッグ中もリアルタイム反映。書き込み頻度はデバウンス)
