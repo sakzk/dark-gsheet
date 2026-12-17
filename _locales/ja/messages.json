@@ -1,0 +1,19 @@
+{
+  "extName": { "message": "Dark Sheets - Google スプレッドシート ダークモード" },
+  "extDescription": { "message": "Google スプレッドシートをダークテーマで表示します。OS の外観設定への追従、Dracula / Tokyo Night / Catppuccin のカラーテーマに対応。" },
+  "popupTitle": { "message": "Dark Sheets 設定" },
+  "subtitle": { "message": "Google スプレッドシートをダークに" },
+  "statusOn": { "message": "ダークモード適用中" },
+  "statusOff": { "message": "ダークモード停止中" },
+  "sectionMode": { "message": "モード" },
+  "modeDark": { "message": "ダーク" },
+  "modeLight": { "message": "ライト" },
+  "modeAuto": { "message": "OS に従う" },
+  "sectionTheme": { "message": "カラーテーマ" },
+  "themeDefault": { "message": "デフォルト" },
+  "sectionAdjust": { "message": "調整" },
+  "brightness": { "message": "明るさ" },
+  "contrast": { "message": "コントラスト" },
+  "reset": { "message": "初期値に戻す" },
+  "commandToggleMode": { "message": "ダーク / ライトモードの切り替え" }
+}

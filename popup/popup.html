@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ja">
+<html>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Dark Sheets 設定</title>
+    <title data-i18n="popupTitle">Dark Sheets</title>
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
@@ -12,45 +12,45 @@
         <img class="logo" src="../icons/icon48.png" alt="" width="32" height="32" />
         <div>
           <h1>Dark Sheets</h1>
-          <p class="sub">Google スプレッドシートをダークに</p>
+          <p class="sub" data-i18n="subtitle"></p>
         </div>
-        <span id="status-dot" class="status-dot" title="現在の状態"></span>
+        <span id="status-dot" class="status-dot"></span>
       </header>
 
       <section class="group">
-        <h2>テーマ</h2>
-        <div class="segmented" role="radiogroup" aria-label="テーマ" data-name="mode">
+        <h2 data-i18n="sectionMode"></h2>
+        <div class="segmented" role="radiogroup" data-i18n-aria="sectionMode" data-name="mode">
           <button type="button" id="mode-on" data-value="on" role="radio">
-            <span class="ico">🌙</span>ダーク
+            <span class="ico">🌙</span><span data-i18n="modeDark"></span>
           </button>
           <button type="button" id="mode-off" data-value="off" role="radio">
-            <span class="ico">☀️</span>ライト
+            <span class="ico">☀️</span><span data-i18n="modeLight"></span>
           </button>
           <button type="button" id="mode-auto" data-value="auto" role="radio">
-            <span class="ico">💻</span>OS に従う
+            <span class="ico">💻</span><span data-i18n="modeAuto"></span>
           </button>
         </div>
       </section>
 
       <section class="group">
-        <h2>カラーテーマ <span id="theme-name" class="theme-name"></span></h2>
-        <div id="theme-grid" class="theme-grid" role="radiogroup" aria-label="カラーテーマ"></div>
+        <h2><span data-i18n="sectionTheme"></span> <span id="theme-name" class="theme-name"></span></h2>
+        <div id="theme-grid" class="theme-grid" role="radiogroup" data-i18n-aria="sectionTheme"></div>
       </section>
 
       <section class="group">
-        <h2>調整</h2>
+        <h2 data-i18n="sectionAdjust"></h2>
         <label class="slider" for="brightness">
-          <span class="label-row"><span>明るさ</span><output id="brightness-out"></output></span>
+          <span class="label-row"><span data-i18n="brightness"></span><output id="brightness-out"></output></span>
           <input id="brightness" type="range" min="60" max="140" step="1" />
         </label>
         <label class="slider" for="contrast">
-          <span class="label-row"><span>コントラスト</span><output id="contrast-out"></output></span>
+          <span class="label-row"><span data-i18n="contrast"></span><output id="contrast-out"></output></span>
           <input id="contrast" type="range" min="60" max="140" step="1" />
         </label>
       </section>
 
       <footer class="footer">
-        <button type="button" id="reset" class="ghost">初期値に戻す</button>
+        <button type="button" id="reset" class="ghost" data-i18n="reset"></button>
       </footer>
     </main>
     <script src="../settings.js"></script>

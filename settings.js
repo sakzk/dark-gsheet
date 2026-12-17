@@ -13,7 +13,7 @@ const DGS_STORAGE_KEY = "dgsSettings";
 //   accent はポップアップの配色・プレビュー用
 //   bg / fg が null のテーマは単純反転のみ
 const DGS_THEMES = Object.freeze({
-  default: { name: "デフォルト", bg: null, fg: null, accent: "#3ddc97", preview: ["#121212", "#e8e8e8"] },
+  default: { nameKey: "themeDefault", bg: null, fg: null, accent: "#3ddc97", preview: ["#121212", "#e8e8e8"] },
   dracula: { name: "Dracula", bg: "#282a36", fg: "#f8f8f2", accent: "#bd93f9" },
   tokyonight: { name: "Tokyo Night", bg: "#1a1b26", fg: "#c0caf5", accent: "#7aa2f7" },
   catppuccin: { name: "Catppuccin Mocha", bg: "#1e1e2e", fg: "#cdd6f4", accent: "#cba6f7" },

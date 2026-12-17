@@ -1,0 +1,19 @@
+{
+  "extName": { "message": "Dark Sheets - Dark mode for Google Sheets" },
+  "extDescription": { "message": "Dark theme for Google Sheets. Follows your OS appearance, with Dracula / Tokyo Night / Catppuccin color themes." },
+  "popupTitle": { "message": "Dark Sheets Settings" },
+  "subtitle": { "message": "Dark mode for Google Sheets" },
+  "statusOn": { "message": "Dark mode active" },
+  "statusOff": { "message": "Dark mode inactive" },
+  "sectionMode": { "message": "Mode" },
+  "modeDark": { "message": "Dark" },
+  "modeLight": { "message": "Light" },
+  "modeAuto": { "message": "System" },
+  "sectionTheme": { "message": "Color theme" },
+  "themeDefault": { "message": "Default" },
+  "sectionAdjust": { "message": "Adjust" },
+  "brightness": { "message": "Brightness" },
+  "contrast": { "message": "Contrast" },
+  "reset": { "message": "Reset to defaults" },
+  "commandToggleMode": { "message": "Toggle dark / light mode" }
+}

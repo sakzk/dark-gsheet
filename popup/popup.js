@@ -3,8 +3,19 @@
   "use strict";
 
   const $ = (id) => document.getElementById(id);
+  const t = (key) => chrome.i18n.getMessage(key) || key;
   const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
   let settings = { ...DGS_DEFAULTS };
+
+  // i18n: data-i18n -> textContent, data-i18n-aria -> aria-label
+  document.documentElement.lang = chrome.i18n.getUILanguage();
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    el.setAttribute("aria-label", t(el.dataset.i18nAria));
+  });
+  const themeName = (theme) => (theme.nameKey ? t(theme.nameKey) : theme.name);
 
   function save() {
     chrome.storage.sync.set({ [DGS_STORAGE_KEY]: settings });
@@ -15,20 +26,20 @@
 
   // テーマカードを生成
   const themeGrid = $("theme-grid");
-  for (const [id, t] of Object.entries(DGS_THEMES)) {
-    const [bg, fg] = t.bg ? [t.bg, t.fg] : t.preview;
+  for (const [id, theme] of Object.entries(DGS_THEMES)) {
+    const [bg, fg] = theme.bg ? [theme.bg, theme.fg] : theme.preview;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.id = `theme-${id}`;
     btn.className = "theme-card";
     btn.dataset.value = id;
     btn.setAttribute("role", "radio");
-    btn.title = t.name;
-    btn.setAttribute("aria-label", t.name);
+    btn.title = themeName(theme);
+    btn.setAttribute("aria-label", themeName(theme));
     btn.textContent = "Aa";
     btn.style.setProperty("--t-bg", bg);
     btn.style.setProperty("--t-fg", fg);
-    btn.style.setProperty("--t-accent", t.accent);
+    btn.style.setProperty("--t-accent", theme.accent);
     themeGrid.appendChild(btn);
   }
   themeGrid.addEventListener("click", (e) => {
@@ -45,7 +56,7 @@
     themeGrid.querySelectorAll("button").forEach((btn) => {
       btn.setAttribute("aria-checked", String(btn.dataset.value === settings.theme));
     });
-    $("theme-name").textContent = theme.name;
+    $("theme-name").textContent = themeName(theme);
     const rootStyle = document.documentElement.style;
     if (theme.bg) {
       rootStyle.setProperty("--accent", theme.accent);
@@ -67,7 +78,7 @@
       settings.mode === "on" || (settings.mode === "auto" && darkQuery.matches);
     const dot = $("status-dot");
     dot.classList.toggle("on", active);
-    dot.title = active ? "ダークモード適用中" : "ダークモード停止中";
+    dot.title = active ? t("statusOn") : t("statusOff");
   }
 
   function update(patch) {

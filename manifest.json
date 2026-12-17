@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "Dark Sheets - Google Sheets ダークモード",
+  "default_locale": "en",
+  "name": "__MSG_extName__",
   "short_name": "Dark Sheets",
-  "version": "1.0.0",
-  "description": "Google スプレッドシートをダークテーマで表示します。OS のダークモード設定への自動追従にも対応。",
+  "version": "1.1.0",
+  "description": "__MSG_extDescription__",
   "permissions": ["storage"],
   "icons": {
     "16": "icons/icon16.png",
@@ -39,7 +40,7 @@
         "default": "Alt+Shift+D",
         "mac": "Alt+Shift+D"
       },
-      "description": "ダーク / ライトモードの切り替え"
+      "description": "__MSG_commandToggleMode__"
     }
   }
 }

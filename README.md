@@ -1,46 +1,85 @@
 # Dark Sheets
 
-Google スプレッドシート (docs.google.com/spreadsheets) をダークテーマで表示する Chrome 拡張 (Manifest V3)。
+English | [日本語](README.ja.md)
 
-## インストール
+A Chrome extension (Manifest V3) that adds dark mode to Google Sheets.
 
-1. chrome://extensions を開く
-2. 右上の「デベロッパー モード」を ON
-3. 「パッケージ化されていない拡張機能を読み込む」→ このフォルダ (dark-gsheet) を選択
-4. 開いているシートがあれば再読み込み
+Google Sheets has no built-in dark theme (as of October 2026). Dark Sheets darkens the whole editor, including the canvas-rendered cell grid, while keeping images and charts in their original colors.
 
-## 使い方
+## Features
 
-ツールバーの拡張アイコンをクリックすると設定パネルが開く。変更は開いている全シートに即時反映される。
+- Dark mode for `docs.google.com/spreadsheets/*`
+- Mode: Dark / Light / System (follows your OS appearance)
+- Color themes: Default / Dracula / Tokyo Night / Catppuccin Mocha
+- Brightness and contrast sliders
+- Images, embedded charts and color pickers keep their original colors
+- No white flash on page load
+- Settings are synced across devices via `chrome.storage.sync`
+- English / Japanese UI (follows the browser language)
+- Only the `storage` permission is required. No data is collected or sent anywhere.
 
-| 項目 | 内容 |
+## Installation
+
+Not yet published on the Chrome Web Store. Load it as an unpacked extension:
+
+1. Clone or download this repository
+   ```sh
+   git clone https://github.com/sakzk/dark-gsheet.git
+   ```
+2. Open `chrome://extensions`
+3. Turn on "Developer mode" (top right)
+4. Click "Load unpacked" and select the `dark-gsheet` folder
+5. Reload any open Google Sheets tabs
+
+To update, run `git pull` and click the reload button on the extension card in `chrome://extensions`.
+
+## Usage
+
+Click the Dark Sheets icon in the toolbar to open the settings panel. Changes apply immediately to all open spreadsheets.
+
+| Setting | Options |
 |---|---|
-| テーマ | ダーク / ライト / OS に従う |
-| カラーテーマ | デフォルト / Dracula / Tokyo Night / Catppuccin Mocha |
-| 明るさ | 反転後の明るさ (60–140%) |
-| コントラスト | 100% 未満で黒を濃いグレー寄りに (初期値 90%) |
+| Mode | Dark / Light / System |
+| Color theme | Default / Dracula / Tokyo Night / Catppuccin Mocha |
+| Brightness | 60–140% (default 100%) |
+| Contrast | 60–140% (default 90%, softens pure black to dark gray) |
 
-## 仕組み
+Tip: with a color theme, set contrast to 100% for the most faithful theme colors.
 
-- セル領域は canvas 描画のため、CSS filter `invert(1) hue-rotate(180deg)` で明暗のみ反転
-- 画像・動画・カラーピッカー・シート上のグラフは再反転して本来の色を保持
-- カラーテーマは body の外 (html の疑似要素) に全面オーバーレイを 2 枚置き、lighten (背景色) / darken (文字色) で各チャンネルを [bg, fg] に収める。テーマ追加は settings.js の DGS_THEMES に bg / fg / accent を足すだけ
-  - SVG フィルタ (url()) はツールバー等が描画されなくなるため不使用
-- 読み込み時の白いちらつき防止のため、設定をページの localStorage にもキャッシュして document_start で適用
+## How it works
 
-## 既知の制限
+- The cell grid of Google Sheets is drawn on a `<canvas>`, so normal CSS cannot recolor cells. Dark Sheets applies `filter: invert(1) hue-rotate(180deg)` to `body`, which inverts lightness while roughly preserving hue (red stays reddish, blue stays bluish).
+- Images, videos, embedded charts and color swatches get the same filter again to restore their original colors.
+- Color themes use two full-screen overlays on `html::before` / `html::after` (outside the filtered `body`) with `mix-blend-mode: lighten` (theme background) and `darken` (theme foreground). This clamps every color channel into the theme's `[bg, fg]` range.
+  - SVG `url()` filters are intentionally avoided: they caused the toolbar to stop rendering.
+- To avoid a white flash, the last settings are cached in the page's `localStorage` and applied synchronously at `document_start`.
 
-- セルの背景色・文字色も明暗が反転する (例: 黄色ハイライト → 暗い黄土色)
-- セル内に挿入した画像 (IMAGE 関数等) は canvas 内に描画されるため反転されたままになる
-- グラフ・カラーピッカーの再反転は Google 側のクラス名に依存しているため、UI 更新で効かなくなる可能性がある (dark.css のセレクタを修正して対応)
+## Known limitations
 
-## ファイル構成
+- Cell background / text colors are also inverted in lightness (e.g. a yellow highlight becomes dark ochre).
+- Images inside cells (e.g. the `IMAGE` function) are drawn into the canvas and stay inverted.
+- Re-inverting charts and color pickers depends on Google's internal class names and may break when Google updates the UI. Fix the selectors in `dark.css` if that happens.
+
+## Adding a color theme
+
+Add an entry to `DGS_THEMES` in [settings.js](settings.js):
+
+```js
+mytheme: { name: "My Theme", bg: "#1e1e1e", fg: "#d4d4d4", accent: "#569cd6" },
+```
+
+- `bg`: background color (inverted black maps here)
+- `fg`: foreground color (inverted white maps here)
+- `accent`: accent color used in the settings panel
+
+## Project structure
 
 ```
-manifest.json
-settings.js      共通の初期値
-content.js       設定の適用 / OS テーマ追従
-dark.css         反転フィルタ
-popup/           設定パネル
-icons/
+manifest.json        Extension manifest (MV3)
+settings.js          Defaults and color theme definitions
+content.js           Applies settings to the page, follows OS appearance
+dark.css             Inversion filter and theme overlays
+popup/               Settings panel (HTML / CSS / JS)
+_locales/{en,ja}/    UI strings
+icons/               Extension icons
 ```
